@@ -948,13 +948,22 @@ button {
   transition: transform 0.22s ease, box-shadow 0.22s ease;
 }
 
-/* Fluted aqua-cyan glass hover state matching screenshot 2 */
+/* Fluted glass hover states — per-card palettes matching reference images */
 .usecase-hover-fx {
   position: absolute;
   inset: 0;
   z-index: 0;
   opacity: 0;
   pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+
+.usecase-card:hover .usecase-hover-fx {
+  opacity: 1;
+}
+
+/* Card 1: Performance Reviews — fluted aqua-cyan */
+.usecase-card-perf .usecase-hover-fx {
   background:
     repeating-linear-gradient(
       90deg,
@@ -966,11 +975,67 @@ button {
     radial-gradient(ellipse 85% 65% at 15% 15%, #90e7f8 0%, transparent 70%),
     radial-gradient(ellipse 80% 60% at 80% 88%, #8ce6f8 0%, transparent 72%),
     linear-gradient(155deg, #a7ecfa 0%, #dcf8fd 48%, #9be9f9 100%);
-  transition: opacity 0.28s ease;
 }
 
-.usecase-card:hover .usecase-hover-fx {
-  opacity: 1;
+/* Card 2: 1:1s — fluted lavender, periwinkle & cotton-candy pink */
+.usecase-card-1on1 .usecase-hover-fx {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.36) 0px,
+      rgba(255, 255, 255, 0.05) 6px,
+      rgba(130, 96, 180, 0.06) 14px,
+      rgba(255, 255, 255, 0.26) 22px
+    ),
+    radial-gradient(ellipse 65% 48% at 15% 14%, #e2d4f4 0%, transparent 72%),
+    radial-gradient(ellipse 60% 45% at 88% 12%, #ebb6f4 0%, transparent 70%),
+    radial-gradient(ellipse 65% 50% at 14% 52%, #e0dcff 0%, transparent 72%),
+    radial-gradient(ellipse 65% 50% at 88% 58%, #fbc9e9 0%, transparent 72%),
+    radial-gradient(ellipse 70% 52% at 18% 92%, #ffdbf7 0%, transparent 72%),
+    radial-gradient(ellipse 65% 48% at 54% 94%, #d8e2ff 0%, transparent 72%),
+    radial-gradient(ellipse 60% 48% at 88% 92%, #f4d2f6 0%, transparent 72%),
+    linear-gradient(155deg, #e5d8f5 0%, #f4e2fb 50%, #e4dcfe 100%);
+}
+
+/* Card 3: Onboarding — fluted warm peach, champagne & soft coral-blush */
+.usecase-card-onboard .usecase-hover-fx {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.34) 0px,
+      rgba(255, 255, 255, 0.05) 6px,
+      rgba(180, 120, 95, 0.05) 14px,
+      rgba(255, 255, 255, 0.24) 22px
+    ),
+    radial-gradient(ellipse 65% 45% at 14% 12%, #f2dbd3 0%, transparent 72%),
+    radial-gradient(ellipse 60% 45% at 52% 10%, #eed6bc 0%, transparent 72%),
+    radial-gradient(ellipse 60% 48% at 92% 12%, #ffc9c5 0%, transparent 72%),
+    radial-gradient(ellipse 65% 52% at 12% 52%, #fee6de 0%, transparent 72%),
+    radial-gradient(ellipse 65% 52% at 18% 92%, #ffe3d3 0%, transparent 72%),
+    radial-gradient(ellipse 65% 48% at 58% 92%, #f4dbd4 0%, transparent 72%),
+    radial-gradient(ellipse 65% 50% at 92% 90%, #fee0c0 0%, transparent 72%),
+    linear-gradient(160deg, #f3ded2 0%, #fce8df 50%, #fbe2cf 100%);
+}
+
+/* Card 4: Continuous feedback — fluted iridescent opal / pastel prism */
+.usecase-card-feedback .usecase-hover-fx {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.38) 0px,
+      rgba(255, 255, 255, 0.06) 6px,
+      rgba(120, 130, 165, 0.06) 14px,
+      rgba(255, 255, 255, 0.28) 22px
+    ),
+    radial-gradient(ellipse 55% 48% at 10% 18%, #f2d9ea 0%, transparent 72%),
+    radial-gradient(ellipse 55% 42% at 52% 10%, #f1efe4 0%, transparent 72%),
+    radial-gradient(ellipse 55% 42% at 90% 12%, #f2dce4 0%, transparent 72%),
+    radial-gradient(ellipse 60% 52% at 12% 62%, #fee8e4 0%, transparent 72%),
+    radial-gradient(ellipse 58% 48% at 22% 94%, #ffece4 0%, transparent 72%),
+    radial-gradient(ellipse 52% 46% at 54% 94%, #cde2fb 0%, transparent 70%),
+    radial-gradient(ellipse 48% 44% at 74% 92%, #dff2e8 0%, transparent 70%),
+    radial-gradient(ellipse 54% 48% at 92% 90%, #f9d8d4 0%, transparent 72%),
+    linear-gradient(160deg, #f5ecf0 0%, #fcf4f2 52%, #e8eef9 100%);
 }
 
 /* Bottom soft fade behind the card title */
@@ -992,13 +1057,43 @@ button {
   transition: opacity 0.28s ease;
 }
 
-.usecase-card:hover .usecase-fade {
+.usecase-card-perf:hover .usecase-fade {
   background: linear-gradient(
     180deg,
     rgba(167, 236, 250, 0) 0%,
     rgba(190, 242, 252, 0.78) 54%,
-    rgba(170, 238, 250, 0.94) 82%,
-    rgba(165, 236, 250, 0.98) 100%
+    rgba(170, 238, 250, 0.92) 82%,
+    rgba(165, 236, 250, 0.96) 100%
+  );
+}
+
+.usecase-card-1on1:hover .usecase-fade {
+  background: linear-gradient(
+    180deg,
+    rgba(245, 224, 252, 0) 0%,
+    rgba(248, 224, 252, 0.78) 54%,
+    rgba(240, 220, 252, 0.90) 82%,
+    rgba(235, 220, 254, 0.94) 100%
+  );
+}
+
+.usecase-card-onboard:hover .usecase-fade {
+  background: linear-gradient(
+    180deg,
+    rgba(254, 232, 220, 0) 0%,
+    rgba(253, 230, 216, 0.80) 54%,
+    rgba(250, 225, 210, 0.92) 82%,
+    rgba(249, 224, 208, 0.95) 100%
+  );
+}
+
+.usecase-card-feedback:hover .usecase-fade {
+  background: linear-gradient(
+    180deg,
+    rgba(248, 242, 244, 0) 0%,
+    rgba(248, 240, 242, 0.72) 52%,
+    rgba(242, 238, 244, 0.84) 80%,
+    rgba(236, 238, 246, 0.88) 100%
   );
 }
 
@@ -1478,16 +1573,37 @@ button {
   min-width: 0;
 }
 
+.thread-sender-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .thread-sender {
   font-size: 12.5px;
   font-weight: 600;
   color: #181a20;
 }
 
+.thread-app-tag {
+  font-size: 9px;
+  font-weight: 600;
+  color: #6b7280;
+  background: #eceef2;
+  padding: 1.5px 5px;
+  border-radius: 4px;
+  letter-spacing: 0.02em;
+}
+
+.thread-time {
+  font-size: 10.5px;
+  color: #888e9a;
+}
+
 .thread-text {
-  font-size: 12px;
-  color: #3a3f4a;
-  line-height: 1.4;
+  font-size: 11.8px;
+  color: #2b2f38;
+  line-height: 1.42;
   margin-top: 3px;
 }
 
@@ -1496,10 +1612,23 @@ button {
   font-weight: 500;
 }
 
+.thread-replies-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0 14px;
+}
+
 .thread-replies-label {
   font-size: 11px;
   color: #848a96;
-  margin: 12px 0 14px;
+  white-space: nowrap;
+}
+
+.thread-replies-line {
+  flex: 1;
+  height: 1px;
+  background: #eef0f4;
 }
 
 /* Floating Right Carousel Arrow Button */
