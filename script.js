@@ -106,4 +106,18 @@ document.addEventListener("DOMContentLoaded", () => {
       }, 2800);
     });
   }
+
+  // Use Cases Carousel Next/Toggle Scroll Button
+  const usecasesTrack = document.getElementById("usecasesTrack");
+  const usecasesNextBtn = document.getElementById("usecasesNextBtn");
+  if (usecasesTrack && usecasesNextBtn) {
+    usecasesNextBtn.addEventListener("click", () => {
+      const maxScroll = usecasesTrack.scrollWidth - usecasesTrack.clientWidth;
+      if (usecasesTrack.scrollLeft >= maxScroll - 16) {
+        usecasesTrack.scrollTo({ left: 0, behavior: "smooth" });
+      } else {
+        usecasesTrack.scrollBy({ left: 400, behavior: "smooth" });
+      }
+    });
+  }
 });
