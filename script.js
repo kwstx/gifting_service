@@ -120,4 +120,24 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
+
+  // Sarah's Journey 5-Step Interactive Carousel
+  const journeyButtons = document.querySelectorAll(".journey-step-btn");
+  const journeySlides = document.querySelectorAll(".journey-slide");
+
+  journeyButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetStep = btn.dataset.journeyStep;
+
+      journeyButtons.forEach((b) => {
+        const isActive = b.dataset.journeyStep === targetStep;
+        b.classList.toggle("active", isActive);
+        b.setAttribute("aria-selected", isActive ? "true" : "false");
+      });
+
+      journeySlides.forEach((slide) => {
+        slide.classList.toggle("active", slide.dataset.journeySlide === targetStep);
+      });
+    });
+  });
 });
