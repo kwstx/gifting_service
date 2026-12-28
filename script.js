@@ -170,4 +170,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
     activateJourneyStep(1);
   }
+
+  // Responsive proportional scaling for the "Real feedback from real users" collage
+  const feedbackCollage = document.getElementById("feedbackCollage");
+  const feedbackViewport = feedbackCollage?.parentElement;
+  function updateFeedbackCollageScale() {
+    if (!feedbackCollage || !feedbackViewport) return;
+    const baseWidth = 1210;
+    const baseHeight = 540;
+    const availWidth = Math.max(320, feedbackViewport.clientWidth - 48);
+    const scale = Math.min(1, availWidth / baseWidth);
+    feedbackCollage.style.transform = scale < 1 ? `scale(${scale})` : "";
+    feedbackViewport.style.height = scale < 1 ? `${Math.ceil(baseHeight * scale) + 18}px` : "";
+  }
+  updateFeedbackCollageScale();
+  window.addEventListener("resize", updateFeedbackCollageScale);
 });

@@ -1664,7 +1664,7 @@ button {
    Calibrated to 1440px reference (1024px capture × 1.40625)
    -------------------------------------------------------------------------- */
 .journey-section {
-  padding: 44px 0 190px;
+  padding: 44px 0 112px;
   background: #ffffff;
   position: relative;
 }
@@ -2213,6 +2213,137 @@ button {
 
 .journey-step-btn.active .journey-step-label {
   display: inline;
+}
+
+/* --------------------------------------------------------------------------
+   Fifth Section — "Real feedback from real users"
+   Calibrated to 1440px reference (1024px capture × 1.40625)
+   -------------------------------------------------------------------------- */
+.feedback-section {
+  padding: 64px 0 210px;
+  scroll-margin-top: 84px;
+  background: #ffffff;
+  position: relative;
+  overflow-x: clip;
+}
+
+.feedback-header {
+  width: 720px;
+  max-width: calc(100% - 48px);
+  margin: 0 auto 30px;
+  text-align: center;
+}
+
+.feedback-title {
+  font-size: 50px;
+  line-height: 1.12;
+  font-weight: 400;
+  letter-spacing: -0.032em;
+  color: #0b0d11;
+}
+
+.feedback-subtitle {
+  margin-top: 18px;
+  font-size: 16px;
+  line-height: 1.54;
+  font-weight: 400;
+  color: #636872;
+  letter-spacing: -0.01em;
+}
+
+.feedback-collage-viewport {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 6px 24px 12px;
+}
+
+.feedback-collage {
+  position: relative;
+  width: 1210px;
+  height: 540px;
+  flex-shrink: 0;
+  transform-origin: top center;
+}
+
+.fb-card {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  z-index: var(--z, 10);
+  width: 248px;
+  padding: 21px 14px;
+  border-radius: 9px;
+  background: #f8f3ef;
+  border: 1px solid rgba(226, 218, 210, 0.72);
+  box-shadow:
+    0 8px 24px rgba(24, 20, 16, 0.095),
+    0 2px 7px rgba(24, 20, 16, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  font-size: 18.5px;
+  line-height: 1.45;
+  font-weight: 400;
+  letter-spacing: -0.018em;
+  color: #13151a;
+  text-align: center;
+  transform: translate(-50%, -50%) rotate(var(--r, 0deg));
+  transform-origin: center center;
+  white-space: nowrap;
+  user-select: text;
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.24s ease;
+}
+
+.fb-card-compact {
+  padding: 20px 14px;
+}
+
+.fb-card:hover {
+  z-index: 45;
+  transform: translate(-50%, -50%) rotate(var(--r, 0deg)) scale(1.035);
+  box-shadow:
+    0 18px 38px rgba(24, 20, 16, 0.14),
+    0 4px 12px rgba(24, 20, 16, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.fb-card mark {
+  display: inline;
+  color: inherit;
+  padding: 1px 4px 2px;
+  margin: 0 -2px;
+  border-radius: 3px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.fb-card mark.hl-pink {
+  background: #f5d3df;
+}
+
+.fb-card mark.hl-rose {
+  background: #fad0d4;
+}
+
+.fb-card mark.hl-blue {
+  background: #cae3ff;
+}
+
+.fb-card mark.hl-yellow {
+  background: #f4eab3;
+}
+
+.fb-card mark.hl-green {
+  background: #cbe0c3;
+}
+
+.fb-card mark.hl-peach {
+  background: #f4dec4;
+}
+
+.fb-card mark.hl-lavender {
+  background: #e3d3ee;
 }
 
 /* --------------------------------------------------------------------------
