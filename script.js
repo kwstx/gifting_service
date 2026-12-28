@@ -121,23 +121,53 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Sarah's Journey 5-Step Interactive Carousel
-  const journeyButtons = document.querySelectorAll(".journey-step-btn");
-  const journeySlides = document.querySelectorAll(".journey-slide");
+  // Sarah's Journey 5-Step Interactive Carousel with Circular Progress Timer
+  const journeyButtons = Array.from(document.querySelectorAll(".journey-step-btn"));
+  const journeySlides = Array.from(document.querySelectorAll(".journey-slide"));
+  const JOURNEY_STEP_MS = 6000;
+  let journeyCurrentStep = 1;
+  let journeyTimer = null;
 
-  journeyButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const targetStep = btn.dataset.journeyStep;
+  function activateJourneyStep(stepNum) {
+    journeyCurrentStep = Number(stepNum);
+    if (journeyTimer) {
+      clearTimeout(journeyTimer);
+      journeyTimer = null;
+    }
 
-      journeyButtons.forEach((b) => {
-        const isActive = b.dataset.journeyStep === targetStep;
-        b.classList.toggle("active", isActive);
-        b.setAttribute("aria-selected", isActive ? "true" : "false");
-      });
+    journeyButtons.forEach((b) => {
+      const isActive = Number(b.dataset.journeyStep) === journeyCurrentStep;
+      b.classList.remove("is-running");
+      b.classList.toggle("active", isActive);
+      b.setAttribute("aria-selected", isActive ? "true" : "false");
 
-      journeySlides.forEach((slide) => {
-        slide.classList.toggle("active", slide.dataset.journeySlide === targetStep);
+      if (isActive) {
+        // Force reflow so the SVG stroke animation restarts cleanly from 0%
+        void b.offsetWidth;
+        b.classList.add("is-running");
+      }
+    });
+
+    journeySlides.forEach((slide) => {
+      slide.classList.toggle(
+        "active",
+        Number(slide.dataset.journeySlide) === journeyCurrentStep
+      );
+    });
+
+    journeyTimer = setTimeout(() => {
+      const nextStep = (journeyCurrentStep % journeyButtons.length) + 1;
+      activateJourneyStep(nextStep);
+    }, JOURNEY_STEP_MS);
+  }
+
+  if (journeyButtons.length && journeySlides.length) {
+    journeyButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activateJourneyStep(btn.dataset.journeyStep);
       });
     });
-  });
+
+    activateJourneyStep(1);
+  }
 });

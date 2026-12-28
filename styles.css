@@ -2100,8 +2100,9 @@ button {
   color: #8c929e;
 }
 
-/* Bottom Stepper Pagination Pills */
+/* Bottom Stepper Pagination Pills with Animated Circular Timer */
 .journey-stepper {
+  --journey-duration: 6000ms;
   margin-top: 26px;
   display: flex;
   align-items: center;
@@ -2110,21 +2111,59 @@ button {
 }
 
 .journey-step-btn {
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   border-radius: 9999px;
   background: #ffffff;
-  border: 1px solid #e5e7ec;
+  border: 3.5px solid #eff0f3;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #2b2f38;
+  color: #181a20;
   transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
 }
 
 .journey-step-btn:hover:not(.active) {
-  border-color: #c8ccd6;
+  border-color: #e2e4ea;
   background: #fafbfc;
+}
+
+.journey-step-circle {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.journey-ring-svg {
+  position: absolute;
+  inset: 0;
+  width: 36px;
+  height: 36px;
+  transform: rotate(-90deg);
+  display: none;
+  pointer-events: none;
+}
+
+.journey-ring-arc {
+  fill: none;
+  stroke: #000000;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-dasharray: 103.67;
+  stroke-dashoffset: 103.67;
+}
+
+@keyframes journeyRingFill {
+  from {
+    stroke-dashoffset: 103.67;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 .journey-step-num {
@@ -2135,8 +2174,8 @@ button {
 
 .journey-step-label {
   display: none;
-  font-size: 13.5px;
-  font-weight: 500;
+  font-size: 14px;
+  font-weight: 450;
   color: #14161a;
   letter-spacing: -0.01em;
   white-space: nowrap;
@@ -2145,23 +2184,31 @@ button {
 .journey-step-btn.active {
   width: auto;
   height: 42px;
-  padding: 4px 16px 4px 4px;
-  gap: 9px;
-  background: #e8eaed;
-  border: 1.5px solid #b6bbc4;
+  padding: 3px 16px 3px 3px;
+  gap: 8px;
+  background: #e6e7ea;
+  border: none;
+}
+
+.journey-step-btn.active .journey-ring-svg {
+  display: block;
+}
+
+.journey-step-btn.active.is-running .journey-ring-arc {
+  animation: journeyRingFill var(--journey-duration, 6000ms) linear forwards;
 }
 
 .journey-step-btn.active .journey-step-num {
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
-  background: #0a0b0e;
+  background: #000000;
   color: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .journey-step-btn.active .journey-step-label {
