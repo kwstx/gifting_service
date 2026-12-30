@@ -14,63 +14,65 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Interactive Carousel Stepper (1..4)
-  const stepData = {
-    1: { title: "Eng — Platform team", meta: "12 People · 1 Manager" },
-    2: { title: "Q4 Performance Cycle", meta: "90% Faster · Auto-synthesized" },
-    3: { title: "Continuous Feedback", meta: "93% Satisfaction · Zero nagging" },
-    4: { title: "Company Goals — FY26", meta: "8 Active Objectives · On track" },
-  };
+  // Interactive Hero Showcase Carousel (1..4) with Circular Progress Timer
+  const stepButtons = Array.from(document.querySelectorAll(".step-btn"));
+  const showcaseViews = Array.from(document.querySelectorAll(".showcase-view"));
+  const SHOWCASE_STEP_MS = 5000;
+  let showcaseCurrentStep = 1;
+  let showcaseTimer = null;
 
-  const stepButtons = document.querySelectorAll(".step-btn");
-  const dirTitle = document.getElementById("dirTitle");
-  const dirMeta = document.getElementById("dirMeta");
+  function activateShowcaseStep(stepNum) {
+    showcaseCurrentStep = Number(stepNum);
+    if (showcaseTimer) {
+      clearTimeout(showcaseTimer);
+      showcaseTimer = null;
+    }
 
-  stepButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const step = btn.dataset.step;
-      stepButtons.forEach((b) => {
-        b.classList.remove("active");
-        b.setAttribute("aria-selected", "false");
-        const existingRing = b.querySelector(".step-progress-ring");
-        if (existingRing) existingRing.remove();
-      });
+    stepButtons.forEach((b) => {
+      const isActive = Number(b.dataset.step) === showcaseCurrentStep;
+      b.classList.remove("is-running");
+      b.classList.toggle("active", isActive);
+      b.setAttribute("aria-selected", isActive ? "true" : "false");
 
-      btn.classList.add("active");
-      btn.setAttribute("aria-selected", "true");
-
-      // Attach progress arc to active step circle
-      const circle = btn.querySelector(".step-circle");
-      if (circle && !circle.querySelector(".step-progress-ring")) {
-        const ringNS = "http://www.w3.org/2000/svg";
-        const svg = document.createElementNS(ringNS, "svg");
-        svg.setAttribute("class", "step-progress-ring");
-        svg.setAttribute("viewBox", "0 0 36 36");
-        svg.setAttribute("aria-hidden", "true");
-
-        const track = document.createElementNS(ringNS, "circle");
-        track.setAttribute("class", "ring-track");
-        track.setAttribute("cx", "18");
-        track.setAttribute("cy", "18");
-        track.setAttribute("r", "16");
-
-        const arc = document.createElementNS(ringNS, "circle");
-        arc.setAttribute("class", "ring-arc");
-        arc.setAttribute("cx", "18");
-        arc.setAttribute("cy", "18");
-        arc.setAttribute("r", "16");
-
-        svg.appendChild(track);
-        svg.appendChild(arc);
-        circle.prepend(svg);
-      }
-
-      if (stepData[step]) {
-        dirTitle.textContent = stepData[step].title;
-        dirMeta.textContent = stepData[step].meta;
+      if (isActive) {
+        b.style.setProperty("--showcase-duration", `${SHOWCASE_STEP_MS}ms`);
+        // Force reflow so the SVG stroke animation restarts cleanly from 0%
+        void b.offsetWidth;
+        b.classList.add("is-running");
       }
     });
-  });
+
+    showcaseViews.forEach((view) => {
+      view.classList.toggle(
+        "active",
+        Number(view.dataset.showcaseView) === showcaseCurrentStep
+      );
+    });
+
+    showcaseTimer = setTimeout(() => {
+      const nextStep = (showcaseCurrentStep % stepButtons.length) + 1;
+      activateShowcaseStep(nextStep);
+    }, SHOWCASE_STEP_MS);
+  }
+
+  if (stepButtons.length && showcaseViews.length) {
+    stepButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activateShowcaseStep(btn.dataset.step);
+      });
+    });
+
+    activateShowcaseStep(1);
+  }
+
+  // Interactive "Recommend for promotion" toggle on Showcase Slide 4
+  const perspPromoToggle = document.getElementById("perspPromoToggle");
+  if (perspPromoToggle) {
+    perspPromoToggle.addEventListener("click", () => {
+      const isPressed = perspPromoToggle.getAttribute("aria-pressed") === "true";
+      perspPromoToggle.setAttribute("aria-pressed", isPressed ? "false" : "true");
+    });
+  }
 
   // Floating Windy AI Chat Dock interaction
   const windyInput = document.getElementById("windyInput");
