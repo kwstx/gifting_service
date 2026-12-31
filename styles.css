@@ -2706,6 +2706,132 @@ button {
 }
 
 /* --------------------------------------------------------------------------
+   Competitive Advantage — Featured Testimonial + Card Section
+   Calibrated to 1440px reference (1024px capture × 1.40625)
+   -------------------------------------------------------------------------- */
+.advantage-section {
+  padding: 84px 0 72px;
+  scroll-margin-top: 84px;
+  background: #ffffff;
+}
+
+.advantage-container {
+  width: 1167px;
+  max-width: calc(100% - 48px);
+  margin: 0 auto;
+}
+
+.advantage-title {
+  font-size: 65px;
+  line-height: 1.05;
+  font-weight: 400;
+  letter-spacing: -0.036em;
+  color: #0b0d11;
+  text-align: left;
+}
+
+.advantage-card {
+  margin-top: 44px;
+  width: 100%;
+  min-height: 367px;
+  border-radius: 28px;
+  background: #f2f2f2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+  padding: 25px 204px 25px 80px;
+}
+
+.advantage-quote-col {
+  flex: 1;
+  min-width: 0;
+  padding-top: 4px;
+}
+
+.advantage-quote-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 21px;
+}
+
+.advantage-quote-icon {
+  color: #2b2e35;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.advantage-quote-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.advantage-quote-text {
+  font-size: 29px;
+  line-height: 38px;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  color: #0e1014;
+}
+
+.advantage-author {
+  margin-top: 26px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.advantage-avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  flex-shrink: 0;
+  background: #181818;
+}
+
+.advantage-author-meta {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.advantage-signature {
+  font-family: "La Belle Aurore", cursive;
+  font-size: 26px;
+  line-height: 1.05;
+  font-weight: 400;
+  color: #16181d;
+  letter-spacing: 0.005em;
+}
+
+.advantage-role {
+  margin-top: 3px;
+  font-size: 13.5px;
+  line-height: 1.3;
+  font-weight: 400;
+  color: #7c8089;
+  letter-spacing: -0.01em;
+}
+
+.advantage-card-media {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.advantage-pokemon-card {
+  width: 229px;
+  height: 316px;
+  object-fit: cover;
+  border-radius: 11px;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
    Fifth Section — "Real feedback from real users"
    Calibrated to 1440px reference (1024px capture × 1.40625)
    -------------------------------------------------------------------------- */
@@ -3269,6 +3395,21 @@ button {
   .journey-card-panel {
     width: 100%;
     max-width: 360px;
+  }
+
+  .advantage-title {
+    font-size: clamp(36px, 6.2vw, 56px);
+  }
+
+  .advantage-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 40px 32px;
+    gap: 32px;
+  }
+
+  .advantage-card-media {
+    width: 100%;
   }
 
   .footer-grid {
