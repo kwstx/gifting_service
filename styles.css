@@ -2758,7 +2758,7 @@ button {
 .advantage-quote-icon {
   color: #2b2e35;
   flex-shrink: 0;
-  margin-top: 4px;
+  margin-top: 10px;
 }
 
 .advantage-quote-body {
@@ -2767,11 +2767,12 @@ button {
 }
 
 .advantage-quote-text {
-  font-size: 29px;
-  line-height: 38px;
+  font-family: "La Belle Aurore", cursive;
+  font-size: 36px;
+  line-height: 1.32;
   font-weight: 400;
-  letter-spacing: -0.025em;
-  color: #0e1014;
+  letter-spacing: 0.005em;
+  color: #16181d;
 }
 
 .advantage-author {
@@ -2799,12 +2800,12 @@ button {
 }
 
 .advantage-signature {
-  font-family: "La Belle Aurore", cursive;
-  font-size: 26px;
-  line-height: 1.05;
-  font-weight: 400;
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  line-height: 1.3;
+  font-weight: 500;
   color: #16181d;
-  letter-spacing: 0.005em;
+  letter-spacing: -0.01em;
 }
 
 .advantage-role {
