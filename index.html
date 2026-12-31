@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=La+Belle+Aurore&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=9" />
+  <link rel="stylesheet" href="styles.css?v=10" />
 </head>
 <body>
   <!-- Hidden SVG filters & reusable symbols -->
@@ -1120,11 +1120,15 @@
           </div>
 
           <div class="advantage-card-media">
-            <img
-              src="assets/charmander-card.jpg?v=2"
-              alt="Charmander Pokémon card"
-              class="advantage-pokemon-card"
-            />
+            <div class="advantage-pokemon-tilt" id="charmanderCardTilt">
+              <img
+                src="assets/charmander-card.jpg?v=2"
+                alt="Charmander Pokémon card"
+                class="advantage-pokemon-card"
+                draggable="false"
+              />
+              <span class="advantage-pokemon-glare" aria-hidden="true"></span>
+            </div>
           </div>
         </div>
       </div>
@@ -1555,6 +1559,6 @@
     </form>
   </aside>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>

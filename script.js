@@ -187,4 +187,96 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   updateFeedbackCollageScale();
   window.addEventListener("resize", updateFeedbackCollageScale);
+
+  // Interactive 3D cursor-follow tilt + glare on the Charmander card
+  const pokemonTilt = document.getElementById("charmanderCardTilt");
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (pokemonTilt && !prefersReducedMotion) {
+    let targetRx = 0;
+    let targetRy = 0;
+    let targetTx = 0;
+    let targetTy = 0;
+    let targetScale = 1;
+    let currentRx = 0;
+    let currentRy = 0;
+    let currentTx = 0;
+    let currentTy = 0;
+    let currentScale = 1;
+    let isHovering = false;
+    let rafId = null;
+
+    const animateCard = () => {
+      const ease = isHovering ? 0.16 : 0.1;
+      currentRx += (targetRx - currentRx) * ease;
+      currentRy += (targetRy - currentRy) * ease;
+      currentTx += (targetTx - currentTx) * ease;
+      currentTy += (targetTy - currentTy) * ease;
+      currentScale += (targetScale - currentScale) * ease;
+
+      const shadowX = (-currentRy * 0.9).toFixed(2);
+      const shadowY = (12 + currentRx * 0.7).toFixed(2);
+      pokemonTilt.style.transform =
+        `translate3d(${currentTx.toFixed(2)}px, ${currentTy.toFixed(2)}px, 0) ` +
+        `rotateX(${currentRx.toFixed(2)}deg) rotateY(${currentRy.toFixed(2)}deg) ` +
+        `scale(${currentScale.toFixed(4)})`;
+      pokemonTilt.style.boxShadow =
+        `${shadowX}px ${shadowY}px ${isHovering ? 34 : 28}px rgba(15, 23, 42, ${isHovering ? 0.2 : 0.14}), ` +
+        `0 4px 10px rgba(15, 23, 42, 0.08)`;
+
+      const settled =
+        !isHovering &&
+        Math.abs(currentRx) < 0.03 &&
+        Math.abs(currentRy) < 0.03 &&
+        Math.abs(currentTx) < 0.03 &&
+        Math.abs(currentTy) < 0.03 &&
+        Math.abs(currentScale - 1) < 0.0005;
+
+      if (settled) {
+        pokemonTilt.style.transform = "";
+        pokemonTilt.style.boxShadow = "";
+        rafId = null;
+      } else {
+        rafId = requestAnimationFrame(animateCard);
+      }
+    };
+
+    const startLoop = () => {
+      if (!rafId) rafId = requestAnimationFrame(animateCard);
+    };
+
+    pokemonTilt.addEventListener("pointerenter", () => {
+      isHovering = true;
+      targetScale = 1.045;
+      pokemonTilt.style.setProperty("--glare-opacity", "1");
+      startLoop();
+    });
+
+    pokemonTilt.addEventListener("pointermove", (e) => {
+      const rect = pokemonTilt.getBoundingClientRect();
+      const px = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      const py = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+      const nx = (px - 0.5) * 2; // -1 to 1
+      const ny = (py - 0.5) * 2; // -1 to 1
+
+      targetRy = nx * 14;
+      targetRx = -ny * 14;
+      targetTx = nx * 7;
+      targetTy = ny * 7;
+
+      pokemonTilt.style.setProperty("--glare-x", `${(px * 100).toFixed(1)}%`);
+      pokemonTilt.style.setProperty("--glare-y", `${(py * 100).toFixed(1)}%`);
+      startLoop();
+    });
+
+    pokemonTilt.addEventListener("pointerleave", () => {
+      isHovering = false;
+      targetRx = 0;
+      targetRy = 0;
+      targetTx = 0;
+      targetTy = 0;
+      targetScale = 1;
+      pokemonTilt.style.setProperty("--glare-opacity", "0");
+      startLoop();
+    });
+  }
 });
