@@ -3292,12 +3292,25 @@ button {
   display: flex;
   align-items: center;
   gap: 7px;
+  padding: 6px 2px;
+  margin: -6px -2px;
   overflow-x: auto;
   scrollbar-width: none;
 }
 
 .windy-chips::-webkit-scrollbar {
   display: none;
+}
+
+@keyframes windyChipPopUp {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.88);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .windy-chip {
@@ -3315,6 +3328,29 @@ button {
   letter-spacing: -0.01em;
   white-space: nowrap;
   transition: background-color 0.15s ease, border-color 0.15s ease;
+  animation: windyChipPopUp 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.windy-chip:nth-child(1) {
+  animation-delay: 0.2s;
+}
+
+.windy-chip:nth-child(2) {
+  animation-delay: 0.34s;
+}
+
+.windy-chip:nth-child(3) {
+  animation-delay: 0.48s;
+}
+
+.windy-chip:nth-child(4) {
+  animation-delay: 0.62s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .windy-chip {
+    animation: none;
+  }
 }
 
 .windy-chip:hover {
