@@ -1728,153 +1728,233 @@ button {
   margin-bottom: 4px;
 }
 
-/* --- Card 2: 1:1s --- */
-.oneonone-stack {
+/* --- Card 2: 02 · Personalize (Radial Signal-to-Gift Map) --- */
+.personalize-map {
   position: absolute;
-  top: 34px;
-  left: 34px;
+  top: 0;
+  left: 0;
   right: 0;
+  height: 376px;
   z-index: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+  overflow: hidden;
+  pointer-events: none;
 }
 
-.mini-msg-card {
-  background: #ffffff;
-  border: 1px solid #e9ebf0;
-  border-right: none;
-  border-radius: 14px 0 0 14px;
-  padding: 15px 18px;
+.pmap-stage {
+  position: relative;
+  width: 380px;
+  height: 370px;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
-.mini-msg-head {
+.pmap-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.pmap-orbit {
+  stroke: rgba(176, 169, 158, 0.36);
+  stroke-width: 1;
+  stroke-dasharray: 2.5 3.5;
+}
+
+.pmap-line {
+  stroke: #d5d2cb;
+  stroke-width: 1;
+}
+
+.pmap-line-active {
+  stroke: #b58c4f;
+  stroke-width: 1.25;
+}
+
+.pmap-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #e7e5df;
+  border-radius: 8px;
+  padding: 6px 7.5px;
+  box-shadow: 0 2px 6px rgba(15, 18, 25, 0.04);
+  transition: transform 0.26s ease, box-shadow 0.26s ease;
+}
+
+.pmap-node-active {
+  border-color: #d6bc93;
+  box-shadow: 0 3px 10px rgba(164, 126, 68, 0.1);
+}
+
+.pmap-node-top {
   display: flex;
   align-items: flex-start;
-  gap: 11px;
+  gap: 4.5px;
 }
 
-.mini-av-wrap {
-  position: relative;
-  display: inline-flex;
+.pmap-dot {
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 50%;
+  background: #16a34a;
   flex-shrink: 0;
+  margin-top: 3.5px;
 }
 
-.mini-av-round {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.mini-av-sq {
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
-  object-fit: cover;
-}
-
-.mini-app-badge {
-  position: absolute;
-  right: -3px;
-  bottom: -3px;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: #ffffff;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.mini-msg-row1 {
-  display: flex;
-  align-items: baseline;
-  gap: 5px;
-  flex-wrap: nowrap;
-}
-
-.mini-sender {
-  font-size: 12.5px;
-  font-weight: 600;
-  color: #181a20;
-}
-
-.mini-email,
-.mini-time {
-  font-size: 11px;
-  color: #888e99;
-  white-space: nowrap;
-}
-
-.mini-recipient {
-  font-size: 11px;
-  color: #7c828d;
-  margin-top: 2px;
-}
-
-.mini-msg-text {
-  margin-top: 12px;
-  font-size: 13px;
-  color: #20242c;
+.pmap-quote {
+  font-size: 7.4px;
+  font-weight: 500;
+  line-height: 1.28;
+  color: #1d2026;
   letter-spacing: -0.01em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
-.mini-skel-group {
-  margin-top: 11px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.slack-pill-line {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 7px;
-}
-
-.slack-mention-pill {
-  width: 38px;
-  height: 9px;
-  border-radius: 9999px;
-  background: #9eb6f8;
-  flex-shrink: 0;
-}
-
-.mini-jira-inner {
-  background: #f8f9fb;
-  border-radius: 10px;
-  padding: 10px 12px;
-}
-
-.mini-jira-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.mini-jira-avs {
+.pmap-source {
   display: flex;
   align-items: center;
   gap: 4px;
+  margin-top: 4px;
+  font-size: 6.8px;
+  color: #82807a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.mini-jira-avs img {
-  width: 19px;
-  height: 19px;
-  border-radius: 50%;
-  object-fit: cover;
+.pmap-src-icon {
+  flex-shrink: 0;
 }
 
-.jira-pill {
-  padding: 3px 9px;
-  border-radius: 6px;
-  background: #bacbf9;
-  color: #2b3f78;
-  font-size: 10px;
+.pmap-badge-in {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: #0a66c2;
+  color: #ffffff;
+  font-size: 6.5px;
+  font-weight: 700;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.pmap-badge-x {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: #141619;
+  color: #ffffff;
+  font-size: 6.5px;
   font-weight: 600;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.pmap-center-card {
+  position: absolute;
+  left: 190px;
+  top: 196px;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  width: 146px;
+  background: #ffffff;
+  border: 1.4px solid #bfa06e;
+  border-radius: 12px;
+  padding: 8px 9px 10px;
+  box-shadow:
+    0 10px 24px rgba(126, 98, 56, 0.14),
+    0 2px 6px rgba(0, 0, 0, 0.04);
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.usecase-card-1on1:hover .pmap-center-card {
+  transform: translate(-50%, -52%) scale(1.02);
+  box-shadow:
+    0 14px 28px rgba(126, 98, 56, 0.18),
+    0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.pmap-gift-img-wrap {
+  width: 100%;
+  height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+.pmap-gift-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.pmap-gift-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin-top: 7px;
+}
+
+.pmap-fit-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 5.5px;
+  border-radius: 4px;
+  background: #f5ede0;
+  color: #7c5c2e;
+  font-size: 7.2px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.pmap-price {
+  font-size: 8.5px;
+  font-weight: 700;
+  color: #181a20;
+  letter-spacing: -0.02em;
+}
+
+.pmap-gift-title {
+  margin-top: 5px;
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1.26;
+  color: #15171c;
+  letter-spacing: -0.018em;
+}
+
+.pmap-more-pill {
+  position: absolute;
+  left: 190px;
+  top: 325px;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  padding: 4px 9px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #e9e3d8;
+  color: #96723b;
+  font-size: 7.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(15, 18, 25, 0.04);
 }
 
 /* --- Card 3: Onboarding --- */
